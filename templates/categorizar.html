@@ -256,6 +256,13 @@
     aplicar({categoria_id: '__nova__', categoria_nova: nome}, nome);
   });
 
+  // descrição e categoria vêm de fora (extrato, digitação): nunca entram como HTML
+  function esc(texto) {
+    const d = document.createElement('div');
+    d.textContent = texto ?? '';
+    return d.innerHTML;
+  }
+
   function cardHTML(item, cls) {
     const tipo = item.tipo_lancamento;
     const sugestaoNome = item.sugestao_id ? (categorias.find(c => c.id === item.sugestao_id) || {}).nome : null;
@@ -264,11 +271,11 @@
         <span class="swipe-tag ok">Ok</span>
         <span class="swipe-tag skip">Pular</span>
         <div class="card-tipo ${tipo}">${tipo === 'receita' ? 'Receita' : 'Despesa'}</div>
-        <div class="card-desc">${item.descricao}</div>
+        <div class="card-desc">${esc(item.descricao)}</div>
         <div class="card-valor ${tipo}">${formatBRL(item.valor)}</div>
         <div class="card-data">${item.data_lancamento}</div>
         ${sugestaoNome
-          ? `<div class="card-sugestao"><span class="dot"></span>Sugestão: ${sugestaoNome}</div>`
+          ? `<div class="card-sugestao"><span class="dot"></span>Sugestão: ${esc(sugestaoNome)}</div>`
           : `<div class="card-sem-sugestao">Sem sugestão — escolha uma categoria abaixo</div>`}
       </div>`;
   }
